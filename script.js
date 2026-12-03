@@ -131,17 +131,24 @@ contactForm.addEventListener('submit', async event => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
 document.addEventListener("DOMContentLoaded", function () {
   function trackButtonClick(elementId, eventName, label) {
     const el = document.getElementById(elementId);
     if (!el) return;
 
     el.addEventListener("click", function () {
+      const payload = {
+        button_label: label,
+        page_path: window.location.pathname
+      };
+
       if (typeof gtag === "function") {
-        gtag("event", eventName, {
-          button_label: label,
-          page_path: window.location.pathname
-        });
+        gtag("event", eventName, payload);
+      }
+
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        posthog.capture(eventName, payload);
       }
     });
   }

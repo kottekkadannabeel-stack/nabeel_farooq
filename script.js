@@ -131,3 +131,21 @@ contactForm.addEventListener('submit', async event => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", function () {
+  function trackButtonClick(elementId, eventName, label) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+
+    el.addEventListener("click", function () {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, {
+          button_label: label,
+          page_path: window.location.pathname
+        });
+      }
+    });
+  }
+
+  trackButtonClick("hire-me-btn", "hire_me_click", "Hire me");
+  trackButtonClick("explore-work-btn", "explore_work_click", "Explore my work");
+});
